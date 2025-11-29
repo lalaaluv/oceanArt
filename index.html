@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kumpulan Poster Digital</title>
+<style>
+  :root{
+    --bg:#0c111d; --card:#111a2c; --accent:#f472b6; --text:#e4eaf3; --muted:#9ca3af;
+  }
+  *{box-sizing:border-box; font-family:Inter,Arial,sans-serif;}
+  body{margin:0; background:linear-gradient(180deg,#020617,#0f172a); color:var(--text); padding:20px;}
+  header{text-align:center; margin-bottom:30px;}
+  h1{font-size:26px; margin:0; color:#fff; letter-spacing:1px;}
+  p{color:var(--muted);}
+
+  /* Gallery Grid */
+  .grid{display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); max-width:1000px; margin:0 auto;}
+  .poster{background:var(--card); border-radius:10px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,0.35); cursor:pointer; transition:transform .2s;}
+  .poster:hover{transform:scale(1.05);} 
+  .poster img{width:100%; display:block;}
+  .caption{padding:10px; text-align:center; font-size:14px; color:var(--muted);}
+
+  /* Modal View */
+  .modal{position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; justify-content:center; align-items:center; padding:20px; visibility:hidden; opacity:0; transition:.3s;}
+  .modal.show{visibility:visible; opacity:1;}
+  .modal-content{max-width:90%; max-height:90%; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.4);} 
+  .close{position:absolute; top:20px; right:20px; font-size:28px; color:#fff; cursor:pointer;}
+
+  footer{text-align:center; margin-top:40px; color:var(--muted); font-size:13px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>oceanArt</h1>
+  <p>Inspirasi desain poster modern • Bisa klik untuk memperbesar</p>
+</header>
+
+<!-- Gallery -->
+<div class="grid">
+  <div class="poster"><img src="post1.jpg" alt="poster 1"><div class="caption">Poster #1</div></div>
+  <div class="poster"><img src="post2.jpg" alt="poster 2"><div class="caption">Poster #2</div></div>
+  <div class="poster"><img src="post3.jpg" alt="poster 3"><div class="caption">Poster #3</div></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <img src="" class="modal-content" id="modalImg" />
+</div>
+
+<footer>© 2025 lalaaluv • Dibuat untuk memenuhi tugas informatika</footer>
+
+<script>
+  const posters = document.querySelectorAll('.poster img');
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+
+  posters.forEach(img =>{
+    img.addEventListener('click', () =>{
+      modal.classList.add('show');
+      modalImg.src = img.src;
+    });
+  });
+
+  function closeModal(){ modal.classList.remove('show'); }
+  modal.addEventListener('click', e =>{ if(e.target === modal) closeModal(); });
+</script>
+
+</body>
+</html>
